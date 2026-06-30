@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card-bg: var(--card-bg);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #020205;
+  --foreground: #ffffff;
+  --card-bg: #0a0a12;
+  --primary: #00d2ff; /* Cyan from logo */
+  --secondary: #9d50bb; /* Purple from logo */
+  --accent: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .logo-gradient-text {
+    @apply bg-gradient-to-r from-[#00d2ff] via-[#6e6eff] to-[#9d50bb] bg-clip-text text-transparent;
+  }
+
+  .tech-card-bg {
+    @apply bg-[#0a0a12] border border-white/5 hover:border-primary/30 transition-all duration-500;
+  }
+
+  .tech-glow {
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.1);
+  }
+
+  .tech-glow-purple {
+    box-shadow: 0 0 30px rgba(157, 80, 187, 0.1);
+  }
+
+  .shimmer-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 45%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0.1) 55%,
+      transparent 100%
+    );
+    transform: rotate(45deg);
+    animation: shimmer 4s infinite linear;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+  }
+
+  .glass-nav {
+    @apply bg-black/40 backdrop-blur-xl border-b border-white/5;
+  }
 }
